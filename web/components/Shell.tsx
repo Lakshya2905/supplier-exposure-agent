@@ -16,7 +16,7 @@ import { usePathname } from 'next/navigation';
 import {
   Header, HeaderGlobalAction, HeaderGlobalBar, HeaderMenuButton,
   HeaderName, HeaderPanel, SideNav, SideNavItems, SideNavLink, SkipToContent,
-  Tag, TextInput, Theme,
+  Link as CarbonLink, Tag, TextInput, Theme,
 } from '@carbon/react';
 import { Download, UserAvatar } from '@carbon/react/icons';
 import { useState } from 'react';
@@ -132,6 +132,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <div className="sea-below-header">
         <RunBar />
         <main id="main-content" className="sea-main">{children}</main>
+        {/* Who built it, one line, below the page content. */}
+        <footer style={{ padding: '1rem 2rem', fontSize: '0.75rem' }}>
+          Built by Lakshya Jain &middot;{' '}
+          <CarbonLink href="https://www.lakshya-jain.me" size="sm">lakshya-jain.me</CarbonLink>
+        </footer>
       </div>
 
       {/* OUTSIDE `.sea-main`, WHICH THE PRINT STYLESHEET HIDES. Nested inside
